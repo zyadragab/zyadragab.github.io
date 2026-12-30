@@ -1,0 +1,35 @@
+/* Three places side by side on one line, newest first. On a phone the line runs down. */
+.timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 44px); }
+.timeline > li { position: relative; display: flex; flex-direction: column; padding-top: 34px; }
+.timeline > li::before { content: ""; position: absolute; top: 9px; left: 0; right: calc(clamp(24px, 3vw, 44px) * -1); height: 2px; background: var(--sage); }
+.timeline > li:last-child::before { right: 0; }
+.timeline > li::after { content: ""; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border: 5px solid var(--dark); border-radius: 50%; background: var(--light); }
+.timeline-when { font-weight: 700; line-height: 1.6; color: var(--quiet); }
+.timeline h3 { font: 400 clamp(1.3125rem, 1.15rem + 0.7vw, 1.75rem)/1.18 var(--display); }
+.timeline-org { margin: 3px 0 10px; font-weight: 700; line-height: 1.45; }
+.timeline .points { max-width: 64ch; font-size: 1.0625rem; line-height: 1.55; }
+.timeline .points > li + li { margin-top: 7px; }
+.timeline .links { margin-top: auto; padding-top: 6px; }
+
+.events { display: grid; gap: 8px; }
+.events article { padding: clamp(18px, 2vw, 28px); border-radius: var(--round); background: var(--surface); }
+.events h4 { font: 400 var(--t-h4)/1.25 var(--display); }
+.event-facts { color: var(--quiet); font-size: var(--t-small); line-height: 1.5; }
+.event-facts + p { margin-top: 8px; }
+.events blockquote { padding-left: 16px; border-left: 3px solid var(--dark); font-weight: 700; font-size: 1.1875rem; line-height: 1.45; }
+.events blockquote + p { margin-top: 10px; }
+@media (min-width: 900px) {
+  .event-big { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 60px); align-items: center; }
+  .events article:not(.event-big) > div { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 0 24px; align-items: baseline; }
+  .events article:not(.event-big) p { margin-top: 0; }
+}
+@media (max-width: 899px) {
+  .timeline { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .timeline > li { padding: 0 0 var(--s4) 34px; }
+  .timeline > li:last-child { padding-bottom: 0; }
+  .timeline > li::before { top: 14px; bottom: -8px; left: 9px; right: auto; width: 2px; height: auto; }
+  .timeline > li:last-child::before { bottom: 8px; right: auto; }
+  .timeline > li::after { top: 4px; }
+  .event-big > div + div { margin-top: 14px; }
+}
+@media (max-width: 599px) { .timeline .points, .events blockquote { font-size: 1rem; } }

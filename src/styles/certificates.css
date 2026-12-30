@@ -1,0 +1,15 @@
+.certificates-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; margin: clamp(32px, 3.4vw, 48px) 0 clamp(14px, 1.4vw, 20px); }
+.certificates-head .sub { margin: 0; }
+.certificates-head .button { min-height: 48px; }
+
+.certificates { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 6px; }
+.certificates button { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; height: 100%; min-height: 66px; padding: 10px 12px 10px 18px; border-radius: 16px; background: var(--surface); text-align: left; line-height: 1.35; transition: background-color 0.16s, color 0.16s; }
+.certificates b { display: block; font-weight: 800; font-size: 1.0625rem; }
+.certificate-text > span { font-size: var(--t-small); color: var(--quiet); }
+/* Looks like the button it is, so everybody sees that the certificate opens */
+.certificate-view { display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 38px; padding: 4px 15px 4px 12px; border-radius: 999px; background: var(--dark); color: var(--light); font-weight: 700; font-size: var(--t-small); transition: background-color 0.16s, color 0.16s; }
+.certificates button:hover { background: var(--dark); color: var(--light); }
+.certificates button:hover .certificate-text > span { color: var(--mist); }
+.certificates button:hover .certificate-view { background: var(--light); color: var(--dark); }
+@media (max-width: 359px) { .certificates button { padding-left: 14px; gap: 10px; } .certificate-view { padding-inline: 14px; } .certificate-view .icon { display: none; } }
+@media (max-width: 599px) { .certificates b { font-size: 1rem; } }

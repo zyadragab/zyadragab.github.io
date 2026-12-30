@@ -1,0 +1,36 @@
+/* A bar that floats over the page */
+.nav {
+  position: fixed; inset: 14px 0 auto; z-index: 50; width: min(100% - 28px, 980px); margin-inline: auto;
+  border: 1px solid var(--edge); border-radius: 999px; color: var(--text);
+  background: rgb(0 0 0 / 0.82); backdrop-filter: blur(14px);
+}
+.nav-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); height: 60px; padding: 0 8px 0 22px; }
+.brand { display: flex; align-items: center; gap: 12px; min-height: 44px; min-width: 44px; border-radius: 999px; text-decoration: none; font: 400 1.3125rem/1 var(--display); white-space: nowrap; }
+.brand b { flex: none; font-weight: 400; font-size: 1.6em; } /* the first letter of the name */
+.brand span { transition: opacity 0.2s; }
+.brand.short span { opacity: 0; }
+.nav nav, .nav ul { display: flex; align-items: center; gap: 2px; }
+.nav nav { gap: 10px; }
+.nav li a { display: flex; align-items: center; min-height: 44px; padding-inline: 15px; border-radius: 999px; font-weight: 600; font-size: 1.0625rem; text-decoration: none; color: var(--quiet); transition: background-color 0.16s, color 0.16s; }
+.nav li a:hover { color: var(--text); }
+.nav li a[aria-current] { background: var(--pill); color: var(--text); }
+.nav-cv { min-height: 44px; padding: 8px 20px; font-size: 1rem; }
+.nav-toggle { display: none; }
+
+@media (max-width: 899px) {
+  :root { --nav: 84px; }
+  .nav { inset-block-start: 10px; width: calc(100% - 20px); }
+  .nav-bar { height: 56px; padding: 0 6px 0 18px; }
+  .nav-toggle { display: flex; align-items: center; gap: 12px; min-height: 44px; padding-inline: 16px; border-radius: 999px; background: var(--pill); font-weight: 700; font-size: 1rem; }
+  .nav-toggle svg { width: 20px; height: 14px; }
+  .nav nav { display: none; }
+  .nav.open nav {
+    position: absolute; inset: calc(100% + 8px) 0 auto; display: block;
+    max-height: calc(100dvh - 92px); overflow-y: auto;
+    padding: 12px; border: 1px solid var(--edge); border-radius: 30px; background: var(--black);
+  }
+  .nav ul { display: block; margin-bottom: 10px; }
+  .nav li a { min-height: 58px; padding-inline: 18px; border-radius: 18px; color: var(--text); font: 400 1.375rem/1 var(--display); }
+  .nav-cv { width: 100%; min-height: 54px; }
+}
+@media (max-width: 359px) { .brand { font-size: 1.125rem; gap: 9px; } }

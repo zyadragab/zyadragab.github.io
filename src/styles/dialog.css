@@ -1,0 +1,48 @@
+.dialog { width: min(1240px, 100% - 32px); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: clamp(20px, 2.6vw, 30px); overflow-y: auto; overscroll-behavior: contain; --in: clamp(18px, 3vw, 40px); }
+.dialog::backdrop { background: rgb(0 0 0 / 0.78); }
+
+/* Stays in sight, so the next one is always one click away */
+.dialog-bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 9px 10px 9px var(--in); background: var(--ground); border-bottom: 1px solid var(--edge); }
+.dialog-bar h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; font: 400 clamp(1.25rem, 0.95rem + 1.5vw, 2.125rem)/1.16 var(--display); }
+.dialog-bar h2:focus { outline: none; box-shadow: none; }
+.dialog-bar p { margin-right: 6px; font-weight: 700; font-size: 1rem; line-height: 1.3; white-space: nowrap; color: var(--quiet); }
+.dialog-bar button { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--pill); }
+.dialog-bar .dialog-close { margin-left: 8px; }
+.dialog-bar button:hover { background: var(--dark); color: var(--light); }
+
+.dialog-sub { padding: 13px var(--in) 0; font-weight: 700; font-size: 1.125rem; line-height: 1.4; }
+/* The same shape for every certificate, so the window doesn't jump from one to the next */
+.dialog .paper { width: 100%; height: min(62dvh, 640px); margin-top: 14px; object-fit: contain; background: var(--surface); }
+.dialog-page > .links { padding: 6px var(--in) 10px; }
+
+/* A case study */
+.study { container: study / inline-size; font-size: 1.0625rem; line-height: 1.55; }
+.study > div { padding-inline: var(--in); }
+.study h3 { font: 800 1.0625rem/1.35 var(--text-font); }
+.study h3 + * { margin-top: 4px; }
+.study-top p, .study-top .points { max-width: 64ch; }
+.study-top { display: grid; gap: 20px; padding-block: 13px 20px; }
+.study-top > div > * + h3 { margin-top: 16px; }
+.study-top .points > li + li { margin-top: 7px; }
+.study-top > div:last-child { display: grid; gap: 14px; align-content: start; }
+.study figcaption { margin-top: 6px; font-size: var(--t-small); line-height: 1.45; color: var(--quiet); }
+.study .note { padding-left: 14px; border-left: 3px solid var(--sage); }
+.study .button { min-height: 46px; padding: 8px 20px; font-size: 1rem; }
+.study-results { display: grid; gap: 4px var(--s4); padding-block: 14px 16px; background: var(--surface); }
+.result { font-weight: 700; }
+.result b { margin-right: 6px; font: 400 2.125rem/1.2 var(--display); }
+.study-steps { padding-block: 14px 18px; background: var(--dark); color: var(--light); --pill: rgb(176 195 189 / 0.16); }
+.study-steps .steps { margin-top: 10px; }
+.study-steps .pills { margin-top: 16px; }
+
+@container study (min-width: 860px) {
+  .study-top { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
+  .study-results { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .study-results h3 { grid-column: 1 / -1; }
+  .study-results h3 + * { margin-top: 0; }
+}
+/* A low window: slightly smaller text, so it still fits */
+@media (max-height: 860px) and (min-width: 900px) { .study { font-size: 1rem; line-height: 1.5; } .study .screen { width: 72%; } .study-top { padding-bottom: 14px; } .study-results { padding-block: 10px 12px; } .study-steps .pills { margin-top: 12px; } }
+@media (max-width: 359px) { .dialog-bar { gap: 4px; padding-left: 14px; } .dialog-bar p { margin-right: 0; font-size: var(--t-small); } }
+@media (max-width: 599px) { .dialog-bar { gap: 6px; } .dialog-bar button { width: 44px; height: 44px; } .dialog-bar .dialog-close { margin-left: 2px; } .dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); } }
+@media (max-width: 599px) { .study, .dialog-sub { font-size: 1rem; } }

@@ -1,0 +1,60 @@
+/*
+  Design tokens. Every colour is from the palette photo: the four swatches, and two tones of its ribbed glass.
+  Nothing else is used. Emphasis comes from light against dark, never from another hue.
+
+  Sections and cards don't use these names directly. They stand on a ground, and the ground gives them
+  --ground, --text, --quiet, --surface, --edge and --pill (see base.css). Contrast is 4.5 or more for all of them.
+*/
+:root {
+  --black: #000000;
+  --dark: #0c2b22;
+  --moss: #3c554e;
+  --light: #f9f7f2;
+  --sage: #78978d;   /* from the glass */
+  --mist: #b0c3bd;   /* from the glass, where it is lightest */
+
+  /* Type */
+  --display: "Anton", "Anton Fallback", Impact, "Arial Narrow", sans-serif;
+  --text-font: "Manrope", "Manrope Fallback", system-ui, sans-serif;
+  --t-small: 0.9375rem;
+  --t-body: clamp(1.0625rem, 1.02rem + 0.18vw, 1.125rem);
+  --t-lead: clamp(1.1875rem, 1.09rem + 0.45vw, 1.4375rem);
+  --t-label: 1rem;
+  --t-h4: clamp(1.375rem, 1.28rem + 0.4vw, 1.625rem);
+  --t-h3: clamp(1.625rem, 1.4rem + 0.8vw, 2.125rem);
+  --t-h2: clamp(2.5rem, 1.9rem + 2.3vw, 3.875rem);
+
+  /* Space */
+  --s1: 8px;
+  --s2: 12px;
+  --s3: 18px;
+  --s4: 28px;
+  --s5: 44px;
+  --s6: 68px;
+  --section: clamp(52px, 2.4rem + 2.9vw, 88px);
+  --gutter: clamp(20px, 5vw, 64px);
+  --page: 1240px;
+  --round: 24px;
+  --measure: 62ch;
+  --name-width: 7.46; /* CHANGE THIS: the width of the name in ems. PORTFOLIO-GUIDE.md, section 5, says how to measure it */
+  --nav: 88px;  /* the floating bar and the air around it */
+}
+
+/* A phone gets its own sizes, not the desktop ones made smaller */
+@media (max-width: 599px) {
+  :root {
+    --t-body: 1rem;
+    --t-lead: 1rem;
+    --t-h4: 1.125rem;
+    --t-h3: 1.375rem;
+    --t-h2: 1.875rem;
+    --s4: 22px;
+    --section: 44px;
+    --gutter: 16px;
+    --round: 18px;
+  }
+}
+
+/* System fonts scaled to the size of the real ones, so the page doesn't move when they arrive */
+@font-face { font-family: "Manrope Fallback"; src: local("Arial"); size-adjust: 103%; ascent-override: 103%; descent-override: 29%; line-gap-override: 0%; }
+@font-face { font-family: "Anton Fallback"; src: local("Impact"); size-adjust: 91%; }

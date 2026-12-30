@@ -1,0 +1,7 @@
+.numbers { display: flex; flex-wrap: wrap; gap: 10px clamp(22px, 3vw, 40px); }
+.numbers > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.numbers dd { display: flex; align-items: baseline; gap: 9px; }
+.numbers dd b { font: 400 2.125rem/1.2 var(--display); }
+.numbers dd span, .numbers dt { font-size: var(--t-small); line-height: 1.4; color: var(--quiet); }
+.numbers dt { font-weight: 700; color: var(--text); }
+.numbers dt span { display: block; font-weight: 500; color: var(--quiet); }

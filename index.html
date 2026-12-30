@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>[Full Name], [what you do]</title>
+    <meta name="description" content="[One sentence: who you are, what you do, what is on this page.]" />
+    <meta name="theme-color" content="#000000" />
+    <!-- What people see when the link is shared. The picture is public/preview.jpg, 1200 x 630. og:image needs the full address. -->
+    <meta property="og:title" content="[Full Name], [what you do]" />
+    <meta property="og:description" content="[The belief sentence, and what is on the page.]" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="[https://the-live-address/]" />
+    <meta property="og:image" content="[https://the-live-address/preview.jpg]" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="[What the picture shows]" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- The two files the stylesheet below asks for. Named here so they load at the same time as the page: the intro waits for them.
+         Google changes these addresses now and then. Compare them with the stylesheet, and correct or remove these two lines if they differ. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400..800&display=swap" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>[Full Name]</h1>
+      <p>[What you do, where.] This site needs JavaScript.</p>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
