@@ -1,7 +1,7 @@
 /* The glass in front of the page when somebody arrives. The drawing is in lib/ribs.js. */
-.intro { --text: var(--light); --edge: rgb(176 195 189 / 0.24); --pill: rgb(176 195 189 / 0.16); position: fixed; inset: 0 0 auto; z-index: 100; height: 100vh; height: 100lvh; background: var(--black); }
+.intro { position: fixed; inset: 0 0 auto; z-index: 100; height: 100vh; height: 100lvh; background: var(--card); }
 .intro canvas { display: block; width: 100%; height: 100%; }
-.intro .button { position: absolute; right: var(--gutter); top: calc(100svh - 52px - max(20px, env(safe-area-inset-bottom))); background: rgb(0 0 0 / 0.55); transition: opacity 0.16s; }
+.intro .button { position: absolute; right: var(--gutter); top: calc(100svh - 52px - max(20px, env(safe-area-inset-bottom))); background: rgb(12 10 9 / 0.6); transition: opacity 0.16s; }
 
 .intro.opening { background: none; }
 .intro.opening .button { opacity: 0; }

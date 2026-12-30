@@ -24,10 +24,11 @@ if (gap.test(fs.readFileSync(new URL("index.html", root), "utf8"))) problems.pus
 const ids = new Set(["top", "projects", "more-projects", "experience", "earlier", "events", "skills", "about", "journey", "certificates", "contact",
   ...projects.map((p) => `project-${p.id}`), ...jobs.map((j) => j.id), ...events.map((e) => `event-${e.id}`), ...certificates.map((c) => `certificate-${c.id}`),
   ...chapters.flatMap((c) => [`chapter-${c.id}`, ...c.moments.map((m) => `moment-${m.id}`)])]);
+for (const l of [...person.links, ...projects.flatMap((p) => p.links || [])]) if (!/^(https:\/\/|mailto:)\S+$/.test(l.url)) problems.push(`address  ${l.label}: ${l.url}`);
 const links = [...person.now.map((n) => n.href), ...[...jobs, ...events, ...chapters.flatMap((c) => c.moments)].flatMap((x) => (x.links || []).map(([href]) => href))];
 for (const href of links) if (href?.startsWith("#") && !ids.has(href.slice(1))) problems.push(`link     ${href} leads nowhere`);
 
-if (!there(person.cv)) problems.push(`missing  public/${person.cv}`);
+if (person.cv && !there(person.cv)) problems.push(`missing  public/${person.cv}`);
 if (!there("preview.jpg")) problems.push("missing  public/preview.jpg, the picture for shared links");
 for (const p of projects) if ((p.feature?.shot || p.feature?.art.type === "screen") && !there(`projects/${p.id}.webp`)) problems.push(`missing  public/projects/${p.id}.webp`);
 for (const c of certificates) if (!there(`certificates/${c.id}.jpg`)) problems.push(`missing  public/certificates/${c.id}.jpg`);

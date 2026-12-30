@@ -4,7 +4,7 @@ import { person } from "../data/person.js";
 import { useCurrentSection } from "../lib/useCurrentSection.js";
 
 // In the order of the page
-const LINKS = [["projects", "Projects"], ["experience", "Experience"], ["skills", "Skills"], ["about", "About"], ["contact", "Contact"]];
+const LINKS = [["projects", "Projects"], ["skills", "Skills"], ["experience", "Experience"], ["about", "About"], ["contact", "Contact"]];
 const IDS = LINKS.map(([id]) => id);
 
 export default function Nav() {
@@ -48,7 +48,9 @@ export default function Nav() {
               <li key={id}><a href={`#${id}`} aria-current={current === id ? "true" : undefined} onClick={() => setOpen(false)}>{label}</a></li>
             ))}
           </ul>
-          <a className="button main nav-cv" href={person.cv} download onClick={() => setOpen(false)}>Download CV</a>
+          {person.cv
+            ? <a className="button main nav-cv" href={person.cv} download onClick={() => setOpen(false)}>Download CV</a>
+            : <a className="button main nav-cv" href={person.links[0].url} onClick={() => setOpen(false)}>Email me</a>}
         </nav>
       </div>
     </header>

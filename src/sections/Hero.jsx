@@ -1,7 +1,10 @@
 import "../styles/hero.css";
 import { person } from "../data/person.js";
+import { projects } from "../data/projects.js";
 import Icon from "../components/Icon.jsx";
 import Now from "../components/Now.jsx";
+
+const github = person.links.find((l) => l.icon === "github");
 
 export default function Hero() {
   return (
@@ -16,8 +19,10 @@ export default function Hero() {
           <div>
             <p className="hero-intro">{person.intro}</p>
             <div className="actions">
-              <a className="button main" href="#projects">Explore my work</a>
-              <a className="button" href={person.cv} download>Download my CV</a>
+              {projects.length
+                ? <a className="button main" href="#projects">Explore my projects</a>
+                : <a className="button main" href={github.url} target="_blank" rel="noreferrer">See my code<span className="sr"> on GitHub (opens in a new tab)</span></a>}
+              {person.cv ? <a className="button" href={person.cv} download>Download my CV</a> : <a className="button" href="#contact">Get in touch</a>}
             </div>
             <ul className="hero-links">
               {[...person.links].reverse().map((l) => (

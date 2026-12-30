@@ -23,7 +23,7 @@ export default function Contact() {
         <ul className="contact-links">
           <li><a className="button main" href={mail.url}>Email me</a></li>
           {others.map((l) => <li key={l.label}><a className="button" href={l.url} target="_blank" rel="noreferrer"><Icon name={l.icon} />{l.label}</a></li>)}
-          <li><a className="button" href={person.cv} download>Download my CV</a></li>
+          {person.cv && <li><a className="button" href={person.cv} download>Download my CV</a></li>}
         </ul>
       </div>
     </section>

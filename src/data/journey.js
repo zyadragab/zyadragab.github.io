@@ -1,18 +1,30 @@
-/*
-  How you got here, oldest first, in three to five chapters. A student has years, somebody with a long
-  career has periods: "Learning the trade", "Leading a team". Each one is a tab.
-*/
+// How Zyad got here, oldest first. Each year is a tab.
 export const chapters = [
-  { id: "1", title: "[Chapter one]", span: "[YYYY – YYYY]", short: "[This time in one sentence.]", moments: [
-    { id: "m1", when: "[YYYY]", title: "[What happened]", text: "[One or two sentences.]" },
-    { id: "m2", when: "[YYYY]", title: "[What happened]", text: "[One or two sentences.]" },
-    { id: "m3", when: "[YYYY]", title: "[What happened]", text: "[One or two sentences.]" },
+  { id: "1", title: "Year one", span: "2023 – 2024", short: "Building the foundations: how to program, how to solve problems, and the mathematics behind computing.", moments: [
+    { id: "programming", when: "Coursework", title: "Programming", text: "Structured programming in C++, then object-oriented programming." },
+    { id: "maths", when: "Coursework", title: "Mathematics", text: "Linear algebra and calculus." },
+    { id: "networks", when: "Jul 2024", title: "Introduction to networks", text: "The first course of CCNA, with Cisco Networking Academy.", links: [["#certificate-ccna", "Certificate"]] },
   ] },
-  { id: "2", title: "[Chapter two]", span: "[YYYY – YYYY]", short: "[This time in one sentence.]", moments: [
-    { id: "m4", when: "[YYYY]", title: "[What happened]", text: "[One or two sentences.]", links: [["#project-two", "Project"]] },
-    { id: "m5", when: "[YYYY]", title: "[What happened]", text: "[One or two sentences.]", links: [["#certificate-first", "Certificate"]] },
+  { id: "2", title: "Year two", span: "2024 – 2025", short: "Learning how computer systems work, and meeting machine learning in the summer.", moments: [
+    { id: "structures", when: "Coursework", title: "Data structures and algorithms", text: "How to store data, and how to work with it well." },
+    { id: "systems", when: "Coursework", title: "How a computer works", text: "Operating systems, computer architecture and logic design." },
+    { id: "data", when: "Coursework", title: "Data and statistics", text: "Database systems, probability and statistical analysis." },
+    { id: "nti-summer", when: "Summer 2025", title: "Machine learning at NTI", text: "Where my way into AI began: working with data, Python and the first models.", links: [["#certificate-nti-summer", "Certificate"]] },
+    { id: "python", when: "Sep 2025", title: "Python Essentials 1", text: "Cisco Networking Academy, through Benha National University.", links: [["#certificate-python", "Certificate"]] },
   ] },
-  { id: "3", title: "[Chapter three]", span: "[YYYY – now]", short: "[This time in one sentence.]", moments: [
-    { id: "m6", when: "[YYYY]", title: "[What happened]", text: "[One or two sentences.]", links: [["#project-one", "Project"]] },
+  { id: "3", title: "Year three", span: "2025 – 2026", short: "Discovering artificial intelligence, one field after another, and choosing it.", moments: [
+    { id: "ai", when: "Coursework", title: "Artificial intelligence", text: "AI, machine learning, neural networks and knowledge representation." },
+    { id: "language-vision", when: "Coursework", title: "Language, images and robots", text: "Natural language processing, image processing and robotics." },
+    { id: "software", when: "Coursework", title: "Software", text: "Software engineering, systems analysis and design, and assembly." },
+    { id: "nti-evening", when: "Oct – Nov 2025", title: "Machine learning, again at NTI", text: "The evening programme of Digital Egypt Youth.", links: [["#certificate-nti-evening", "Certificate"]] },
+    { id: "iti", when: "Summer 2026", title: "Applied AI at ITI", text: "Computer vision, NLP, transformers, LLMs and RAG, and an AI learning assistant.", links: [["#certificate-iti", "Certificate"]] },
+    { id: "depi", when: "Summer 2026", title: "Generative and agentic AI at DEPI", text: "Joined the system developer track.", links: [["#job-depi", "Training"]] },
+    { id: "techtrek", when: "Summer 2026", title: "Backend at TechTrek", text: "Node.js and Express.js, and how the server side of an application works.", links: [["#certificate-techtrek", "Certificate"]] },
+    { id: "hackathon", when: "Aug 2026", title: "AI Hackathon", text: "Five days of training and building.", links: [["#event-hackathon", "Event"]] },
+  ] },
+  { id: "4", title: "Year four", span: "2026 – 2027", short: "Going deeper into AI, and into turning large amounts of data into something useful.", moments: [
+    { id: "big-data", when: "Semester one", title: "Large-scale data", text: "Big data analytics and data mining." },
+    { id: "deep", when: "Semester one", title: "Deep learning", text: "Deep learning and computer vision." },
+    { id: "next", when: "Next", title: "AI/ML engineer", text: "Every course, training and project adds a piece to that picture." },
   ] },
 ];

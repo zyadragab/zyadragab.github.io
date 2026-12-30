@@ -9,7 +9,7 @@
 .area .used { grid-column: 2; }
 .area .learned { grid-column: 3; }
 .area .used:only-child { grid-column: 2 / -1; }
-.area .used li { background: var(--light); color: var(--dark); font-weight: 700; }
+.area .used li { background: var(--light); color: var(--card); font-weight: 700; }
 .area .learned li { background: none; box-shadow: inset 0 0 0 1.5px var(--edge); }
 @media (max-width: 899px) {
   .areas-names { display: none; }

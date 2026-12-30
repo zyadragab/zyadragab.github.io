@@ -1,18 +1,18 @@
 /* Small steps that wrap like words. A check is in the other colour, with a stop sign. */
 .steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .steps > li { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.step { display: flex; flex-wrap: wrap; align-items: center; gap: 0 9px; padding: 6px 14px; border-radius: 18px; background: var(--box, var(--moss)); color: var(--light); font-size: 1rem; line-height: 1.45; }
+.step { display: flex; flex-wrap: wrap; align-items: center; gap: 0 9px; padding: 6px 14px; border-radius: 18px; background: var(--box, var(--raised)); color: var(--light); font-size: 1rem; line-height: 1.45; }
 .step b { display: flex; align-items: center; gap: 8px; }
 .step > span { font-size: var(--t-small); }
-.step.check { background: var(--light); color: var(--dark); box-shadow: inset 0 0 0 1.5px var(--dark); }
-.step.check > span { color: var(--moss); }
+.step.check { background: var(--light); color: var(--card); box-shadow: inset 0 0 0 1.5px var(--card); }
+.step.check > span { color: var(--raised); }
 .step-side { display: flex; flex-wrap: wrap; gap: 6px; }
-.arrow { flex: none; width: 20px; height: 13px; color: var(--sage); }
+.arrow { flex: none; width: 20px; height: 13px; color: var(--accent); }
 
 /* On a card: one under the other, the note at the end of the line */
 .steps.list { display: grid; gap: 5px; }
 .list > li { display: block; }
-.list .step { justify-content: space-between; padding: 7px 16px; border-radius: 12px; background: rgb(0 0 0 / 0.26); }
+.list .step { justify-content: space-between; padding: 7px 16px; border-radius: 12px; background: rgb(166 154 138 / 0.18); }
 .list .step.check { background: var(--light); box-shadow: none; }
 
 /* In a case study with room for it: a row of boxes */

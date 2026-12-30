@@ -13,7 +13,7 @@
 .moments h5 { font-weight: 800; line-height: 1.4; }
 .moment-when { font-size: var(--t-small); color: var(--quiet); }
 .moment-links { grid-area: 1 / 2; display: flex; gap: 12px; font-size: var(--t-small); font-weight: 700; }
-.moment-links a { position: relative; text-decoration-color: var(--sage); }
+.moment-links a { position: relative; text-decoration-color: var(--accent); }
 /* The words are small, the place to tap is not */
 .moment-links a::after { content: ""; position: absolute; inset: -11px -6px; }
 .moment-links a:hover { text-decoration-color: currentColor; }

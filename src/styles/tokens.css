@@ -1,17 +1,19 @@
 /*
-  Design tokens. Every colour is from the palette photo: the four swatches, and two tones of its ribbed glass.
-  Nothing else is used. Emphasis comes from light against dark, never from another hue.
+  Design tokens. The six colours are the Dark Mocha palette, by the role each one has in it. --soft is the only
+  addition: the middle between the two text colours, because the muted one is a little too dark on --raised (4.4).
 
   Sections and cards don't use these names directly. They stand on a ground, and the ground gives them
   --ground, --text, --quiet, --surface, --edge and --pill (see base.css). Contrast is 4.5 or more for all of them.
+  The accent is only for lines, dots and very large words: on --base it measures 3.9.
 */
 :root {
-  --black: #000000;
-  --dark: #0c2b22;
-  --moss: #3c554e;
-  --light: #f9f7f2;
-  --sage: #78978d;   /* from the glass */
-  --mist: #b0c3bd;   /* from the glass, where it is lightest */
+  --base: #211b17;    /* primary background */
+  --raised: #403329;  /* secondary background */
+  --accent: #897665;
+  --card: #0c0a09;    /* cards and surfaces, and the dark behind the glass */
+  --light: #f0eae3;   /* primary text */
+  --muted: #a69a8a;   /* muted text */
+  --soft: #cbc2b6;    /* muted text on --raised */
 
   /* Type */
   --display: "Anton", "Anton Fallback", Impact, "Arial Narrow", sans-serif;
@@ -36,7 +38,7 @@
   --page: 1240px;
   --round: 24px;
   --measure: 62ch;
-  --name-width: 7.46; /* CHANGE THIS: the width of the name in ems. PORTFOLIO-GUIDE.md, section 5, says how to measure it */
+  --name-width: 5.64; /* how wide "ZYAD RAGAB ALI" is in Anton, in ems. Measure it again if the name changes */
   --nav: 88px;  /* the floating bar and the air around it */
 }
 

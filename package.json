@@ -1,5 +1,5 @@
 {
-  "name": "my-portfolio",
+  "name": "zyad-portfolio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -8,8 +8,7 @@
     "dev": "vite",
     "check": "node tools/check.mjs",
     "build": "vite build",
-    "preview": "vite preview",
-    "deploy": "node tools/deploy.mjs"
+    "preview": "vite preview"
   },
   "dependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
   "devDependencies": { "@vitejs/plugin-react": "^4.3.4", "vite": "^6.0.0" }

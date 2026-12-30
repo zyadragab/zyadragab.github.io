@@ -66,10 +66,10 @@ export function ribbedGlass(canvas, words) {
 
   // The light behind the glass, already seen through the ribs
   const [glow, gl] = layer(w, h);
-  gl.fillStyle = token("--black");
+  gl.fillStyle = token("--card");
   gl.fillRect(0, 0, w, h);
-  light(gl, w * 0.97, h * 0.02, w * 0.62, h * 0.62, [74, 103, 95], [26, 52, 46]);
-  light(gl, w * 0.02, h * 0.86, w * 0.5, h * 0.42, [47, 74, 66], [12, 43, 34]);
+  light(gl, w * 0.97, h * 0.02, w * 0.62, h * 0.62, [125, 106, 89], [58, 45, 36]);
+  light(gl, w * 0.02, h * 0.86, w * 0.5, h * 0.42, [87, 71, 58], [42, 33, 27]);
   const [back, b] = layer(w, h);
   for (let i = 0; i < count; i++) {
     const x = edge(i), rw = edge(i + 1) - x, lift = i % 2 ? LIFT * dpr : 0;
@@ -82,7 +82,7 @@ export function ribbedGlass(canvas, words) {
   write(t, words, 0, dpr, pad);
 
   const c = canvas.getContext("2d");
-  const turned = token("--moss");
+  const turned = token("--raised");
   return function draw(clear, open, away) {
     c.clearRect(0, 0, w, h);
     for (let i = 0; i < count; i++) {
