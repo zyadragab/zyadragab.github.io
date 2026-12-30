@@ -22,6 +22,17 @@
 .art figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
 .art figcaption b { font: 400 2.25rem/1.2 var(--display); }
 .art figcaption span { flex: 1 1 16rem; font-size: var(--t-small); line-height: 1.45; color: var(--quiet); }
+/* A big number of dots, drawn as one picture. A phone gets shorter rows, so the dots stay visible */
+.field { width: 100%; height: auto; }
+.field circle { fill: var(--accent); }
+.field .on { fill: var(--light); }
+.field.narrow { display: none; }
+@media (max-width: 599px) { .field.wide { display: none; } .field.narrow { display: block; } }
+/* Results one under the other, the best one filled */
+.scores { display: grid; gap: 5px; }
+.scores li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 16px; border-radius: 12px; background: var(--pill); font-size: 1rem; line-height: 1.45; }
+.scores .best { background: var(--text); color: var(--ground); font-weight: 700; }
+.scores-unit { margin-top: 8px; font-size: var(--t-small); color: var(--quiet); }
 .art-screen { display: block; min-height: 0; margin-bottom: clamp(14px, 1.6vw, 22px); padding: 0; border-radius: 0; }
 .art-screen img { height: clamp(180px, 17vw, 236px); object-fit: cover; object-position: 62% 24%; }
 

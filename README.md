@@ -11,7 +11,7 @@ All the words are in `src/data/`. Edit a file, commit it to `main`, and GitHub p
 | To change | Edit |
 |---|---|
 | Name, title, intro, links, About me, contact | `src/data/person.js` |
-| Projects | `src/data/projects.js`. It is empty for now, and the comment in it explains every field |
+| Projects | `src/data/projects.js`. The comment at the top explains every field |
 | Skills | `src/data/skills.js` |
 | Training and events | `src/data/experience.js` |
 | The four years | `src/data/journey.js` |

@@ -33,5 +33,7 @@ if (!there("preview.jpg")) problems.push("missing  public/preview.jpg, the pictu
 for (const p of projects) if ((p.feature?.shot || p.feature?.art.type === "screen") && !there(`projects/${p.id}.webp`)) problems.push(`missing  public/projects/${p.id}.webp`);
 for (const c of certificates) if (!there(`certificates/${c.id}.jpg`)) problems.push(`missing  public/certificates/${c.id}.jpg`);
 
+for (const p of projects) if (p.feature?.art.type === "field") for (const n of [p.feature.art.wide, p.feature.art.narrow]) if (p.feature.art.before % n) problems.push(`picture  ${p.id}: ${n} dots in a row don't divide ${p.feature.art.before}`);
+
 console.log(problems.length ? `${problems.length} things to finish:\n  ${problems.join("\n  ")}` : "Complete: no gaps, every link leads somewhere, every file is there.");
 process.exit(problems.length ? 1 : 0);

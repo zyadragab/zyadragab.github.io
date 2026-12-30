@@ -1,4 +1,5 @@
 import { certificates } from "./certificates.js";
+import { projects } from "./projects.js";
 
 const github = "https://github.com/zyadragab";
 const hours = certificates.reduce((sum, c) => sum + (c.hours || 0), 0);
@@ -27,9 +28,9 @@ export const person = {
     { label: "Studying at", title: "Benha National University", sub: "Bachelor of Computer Science, final year" },
   ],
 
-  // Four numbers somebody can check. The first two are counted from certificates.js
+  // Four numbers somebody can check. The first three are counted from projects.js and certificates.js
   facts: [
-    ["5", "AI and ML projects on GitHub"],
+    [String(projects.length), "projects on this page"],
     [String(certificates.length), "certificates on this page"],
     [String(hours), "hours of certified training"],
     ["2027", "expected graduation"],
@@ -40,11 +41,11 @@ export const person = {
 
   projects: {
     heading: "Projects",
-    text: "The problem, what I did, and what the numbers do and don’t show.",
+    text: "Open a case study for the problem, what I did, and what the numbers do and don’t show.",
     // Shown while projects.js is empty
     empty: { title: "Case studies are coming soon.", text: "Until then, the code is on my GitHub: a RAG learning assistant, and machine learning projects on fraud detection, credit risk, breast cancer and student grades.", link: ["See my code on GitHub", github] },
   },
-  skills: { heading: "Technical skills", text: "Each group is split by where I used the tool, so you can check it against the code on my GitHub.", used: "Used in my GitHub projects", learned: "From courses, training and self-study" },
+  skills: { heading: "Technical skills", text: "Each group is split by where I used the tool, so you can check it against the projects above.", used: "Used in my projects", learned: "From courses, training and self-study" },
 
   // About me. One string per paragraph
   about: [

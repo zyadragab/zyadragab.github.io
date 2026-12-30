@@ -10,6 +10,7 @@ export const chapters = [
     { id: "systems", when: "Coursework", title: "How a computer works", text: "Operating systems, computer architecture and logic design." },
     { id: "data", when: "Coursework", title: "Data and statistics", text: "Database systems, probability and statistical analysis." },
     { id: "nti-summer", when: "Summer 2025", title: "Machine learning at NTI", text: "Where my way into AI began: working with data, Python and the first models.", links: [["#certificate-nti-summer", "Certificate"]] },
+    { id: "first-projects", when: "Aug – Sep 2025", title: "First projects", text: "Two data sets, several models each, and learning to compare them.", links: [["#project-breast-cancer", "Cancer"], ["#project-credit-risk", "Credit"]] },
     { id: "python", when: "Sep 2025", title: "Python Essentials 1", text: "Cisco Networking Academy, through Benha National University.", links: [["#certificate-python", "Certificate"]] },
   ] },
   { id: "3", title: "Year three", span: "2025 – 2026", short: "Discovering artificial intelligence, one field after another, and choosing it.", moments: [
@@ -17,7 +18,9 @@ export const chapters = [
     { id: "language-vision", when: "Coursework", title: "Language, images and robots", text: "Natural language processing, image processing and robotics." },
     { id: "software", when: "Coursework", title: "Software", text: "Software engineering, systems analysis and design, and assembly." },
     { id: "nti-evening", when: "Oct – Nov 2025", title: "Machine learning, again at NTI", text: "The evening programme of Digital Egypt Youth.", links: [["#certificate-nti-evening", "Certificate"]] },
-    { id: "iti", when: "Summer 2026", title: "Applied AI at ITI", text: "Computer vision, NLP, transformers, LLMs and RAG, and an AI learning assistant.", links: [["#certificate-iti", "Certificate"]] },
+    { id: "lifesync", when: "Dec 2025", title: "Designing LifeSync", text: "The software engineering project: requirements and diagrams before any code.", links: [["#project-lifesync", "Project"]] },
+    { id: "apps", when: "May – Jun 2026", title: "From notebook to app", text: "Student grades, then card fraud, each with an app you can try.", links: [["#project-students", "Grades"], ["#project-fraud", "Fraud"]] },
+    { id: "iti", when: "Summer 2026", title: "Applied AI at ITI", text: "Computer vision, NLP, transformers, LLMs and RAG, and an AI learning assistant.", links: [["#project-assistant", "Project"], ["#certificate-iti", "Certificate"]] },
     { id: "depi", when: "Summer 2026", title: "Generative and agentic AI at DEPI", text: "Joined the system developer track.", links: [["#job-depi", "Training"]] },
     { id: "techtrek", when: "Summer 2026", title: "Backend at TechTrek", text: "Node.js and Express.js, and how the server side of an application works.", links: [["#certificate-techtrek", "Certificate"]] },
     { id: "hackathon", when: "Aug 2026", title: "AI Hackathon", text: "Five days of training and building.", links: [["#event-hackathon", "Event"]] },
