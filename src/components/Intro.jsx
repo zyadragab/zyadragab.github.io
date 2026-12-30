@@ -36,6 +36,11 @@ export default function Intro({ onDone }) {
     let draw, frame, timer, off = false, ready = false;
     let now = 0, last = 0, openAt = CLEARS + STAYS, opens = OPENS, opened = false;
 
+    // The intro is only decoration. If it can't be drawn (a window without a size, for one), the page opens without it.
+    const orLeave = (work) => (...given) => {
+      try { work(...given); } catch { onDone(); }
+    };
+
     const show = () => {
       if (calm()) return draw(() => 1, () => 0, { seen: 0 });
       const n = opened ? between((now - openAt) / opens) : 0;
@@ -44,19 +49,19 @@ export default function Intro({ onDone }) {
       draw(wave(between(now / CLEARS), 0.45), wave(n, 0.4), { seen, at: ease(n) });
     };
     // Only the glass until the fonts are here
-    const fit = () => {
+    const fit = orLeave(() => {
       const page = (selector) => document.querySelector(selector);
       draw = ribbedGlass(canvas.current, ready ? introWords(page(".hero-title"), page("#headline")) : []);
       show();
-    };
-    const tick = (time) => {
+    });
+    const tick = orLeave((time) => {
       now += Math.min(time - (last || time), 50); // a slow moment makes it wait, not jump
       last = time;
       if (!opened && now >= openAt) { opened = true; setOpening(true); }
       if (opened && now >= openAt + opens) return onDone();
       show();
       frame = requestAnimationFrame(tick);
-    };
+    });
     skip.current = () => {
       if (calm()) onDone(); // with less movement asked for, the name stands still and then the page is there
       else if (now < openAt) { openAt = now; opens = HURRIES; }
